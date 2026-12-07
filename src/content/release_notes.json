@@ -1,6 +1,55 @@
 {
   "releases": [
     {
+      "version": "0.1.2",
+      "build": 2,
+      "date": "2026-12-07",
+      "commit": "e897fad4e4c97043931197f14530ddbe1b5b5d79",
+      "covers": [
+        "Move deploys to GitHub Actions with ci, promote and rollback workflows",
+        "Add deploy targets, smoke paths and release notes path to sil.json",
+        "Makefile drops the local deploy steps",
+        "Hold the pipeline steps inline, since a public repo cannot call the private shared workflows",
+        "Pin sil_common v0.1.1",
+        "Generate Next route types before the typecheck, so a clean checkout passes",
+        "Pin sil_common v0.1.2",
+        "Pin sil_common v0.1.3",
+        "Release 0.1.1",
+        "#17",
+        "Pin sil_common v0.1.6",
+        "Pin sil_common v0.1.9",
+        "Terraform and weekly workflows",
+        "CI, promote, rollback, scheduled and terraform workflow updates",
+        "sil.json update",
+        "Bump next and eslint-config-next to 16.4.6 and npm audit fix to clear the weekly audit failure",
+        "#18",
+        "Team EvL Online card on the home page with a blinking eye, replacing the button; /teamevl sticker links to /teamevl/online; /teamevl/online is always dark; local dev serves all art from cdn/ after a pull; dev origin allowlist fixed for tailnet hosts; typecheck skips .next/dev",
+        "Release 0.1.2"
+      ],
+      "notes": [
+        {
+          "title": "Team EvL Online Page",
+          "body": "Team EvL Online now has **its own page**, with a look at the game and a button to start playing."
+        },
+        {
+          "title": "On the Home Page",
+          "body": "**Team EvL Online** now sits with our other creations on the home page, and its eye blinks now and then."
+        },
+        {
+          "title": "A Quicker Way In",
+          "body": "The **New sticker** on the Team EvL page now takes you to the Team EvL Online page."
+        },
+        {
+          "title": "Always Dark",
+          "body": "The Team EvL Online page stays **dark** whichever theme you choose, to match the game."
+        },
+        {
+          "title": "Fantasy Apples in the Menu",
+          "body": "**Fantasy Apples** now has its own link in the top bar."
+        }
+      ]
+    },
+    {
       "version": "0.1.1",
       "build": 1,
       "date": "2026-11-23",
