@@ -30,7 +30,7 @@ export default function Page() {
           className="h-13 rounded-full px-8 text-base font-bold tracking-wide uppercase"
         >
           <a href={LINKEDIN_ACTIVITY_URL} target="_blank" rel="noreferrer">
-            Ethan&rsquo;s LinkedIn Posts
+            But This is (My LinkedIn)
           </a>
         </Button>
         {/* True pixels — unoptimized, so these are what reserves the box. */}

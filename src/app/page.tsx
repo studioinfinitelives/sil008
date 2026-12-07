@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ContactReveal } from "@/app/_components/ContactReveal";
 import { ProjectCard } from "@/app/_components/ProjectCard";
+import { SeedEyelids } from "@/app/_components/SeedEyelids";
 import { cardArt, logoUrl } from "@/lib/cdn";
 
 /**
@@ -26,6 +27,14 @@ export default function Page() {
         Our Creations
       </h2>
       <div className="mt-8 flex flex-wrap justify-center gap-8">
+        <ProjectCard
+          name="Team EvL"
+          subtitle="Online"
+          src={cardArt.teamevlOnline}
+          artClassName="rotate-90"
+          overlay={<SeedEyelids />}
+          to="/teamevl/online"
+        />
         <ProjectCard
           name="Team EvL"
           subtitle="The Card Game"

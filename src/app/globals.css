@@ -397,3 +397,42 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* The Team EvL Online card's eyelids (`SeedEyelids`). Each lid grows from its
+   outer edge; open is `scale: 0 1`, so with no animation the eye stays open.
+   Uneven gaps over 13s, the last blink doubled, so it reads as sporadic. */
+.seed-lid {
+  scale: 0 1;
+  transform-box: fill-box;
+}
+.seed-lid-left {
+  transform-origin: left;
+}
+.seed-lid-right {
+  transform-origin: right;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .seed-lid {
+    animation: seed-blink 13s ease-in-out infinite;
+  }
+}
+@keyframes seed-blink {
+  0%,
+  8%,
+  10.3%,
+  41%,
+  43.3%,
+  78%,
+  80.3%,
+  81.2%,
+  83.5%,
+  100% {
+    scale: 0 1;
+  }
+  9.15%,
+  42.15%,
+  79.15%,
+  82.35% {
+    scale: 1 1;
+  }
+}

@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Route } from "next";
+import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
 interface ProjectCardBase {
   /** Primary label under the artwork. */
@@ -9,6 +11,10 @@ interface ProjectCardBase {
   subtitle?: string;
   /** Square artwork, clipped to a circle. */
   src: string;
+  /** Extra classes for the artwork and its overlay together, such as a rotation. */
+  artClassName?: string;
+  /** Drawn over the artwork, in the same box. */
+  overlay?: ReactNode;
 }
 
 /**
@@ -35,6 +41,8 @@ export function ProjectCard({
   name,
   subtitle,
   src,
+  artClassName,
+  overlay,
   to,
   externalUrl,
 }: ProjectCardProps) {
@@ -42,13 +50,16 @@ export function ProjectCard({
   // name, so a screen reader announces the label once rather than twice.
   const inner = (
     <>
-      <Image
-        className="size-30 rounded-full object-cover"
-        src={src}
-        alt=""
-        width={240}
-        height={240}
-      />
+      <span className={cn("relative size-30", artClassName)}>
+        <Image
+          className="size-full rounded-full object-cover"
+          src={src}
+          alt=""
+          width={240}
+          height={240}
+        />
+        {overlay}
+      </span>
       <span className="mt-4 text-center text-sm leading-snug font-medium">
         {name}
         {subtitle ? (

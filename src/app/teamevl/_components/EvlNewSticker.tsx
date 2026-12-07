@@ -1,4 +1,4 @@
-import { EVL_PLAY_URL } from "@/lib/evlLinks";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 const POINTS = 16;
@@ -11,7 +11,7 @@ const BURST = Array.from({ length: POINTS * 2 }, (_, i) => {
 }).join(" ");
 
 /**
- * The "New" burst sticker announcing the online game, linking to it. Yellow
+ * The "New" burst sticker announcing the online game, linking to its page. Yellow
  * and black, as the teamevl.com loading page, in both themes.
  *
  * Every animation is `motion-safe:`. The blanket reduced-motion rule in
@@ -20,10 +20,10 @@ const BURST = Array.from({ length: POINTS * 2 }, (_, i) => {
  */
 export function EvlNewSticker({ className }: { className?: string }) {
   return (
-    <a
-      href={EVL_PLAY_URL}
+    <Link
+      href="/teamevl/online"
       data-analytics-id="play-online-sticker"
-      aria-label="New: play Team EvL online at teamevl.com"
+      aria-label="New: Team EvL Online"
       className={cn(
         "group focus-visible:outline-ink relative grid size-32 shrink-0 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 sm:size-36",
         "motion-safe:animate-[evl-sticker-wobble_2.8s_ease-in-out_infinite]",
@@ -53,6 +53,6 @@ export function EvlNewSticker({ className }: { className?: string }) {
           Play online
         </span>
       </span>
-    </a>
+    </Link>
   );
 }

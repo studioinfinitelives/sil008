@@ -24,9 +24,9 @@ endef
 # `make deploy-cdn` (src/lib/cdn.ts). Files not in cdn/ come from the CDN host.
 CDN_LINK := public/_cdn
 .PHONY: local local-serve
-local: cdn-link ## Run the Next dev server
+local: pull-cdn cdn-link ## Run the Next dev server
 	npm run dev
-local-serve: cdn-link ## Next dev server on 127.0.0.1:3000, for /local
+local-serve: pull-cdn cdn-link ## Next dev server on 127.0.0.1:3000, for /local
 	npx next dev -H 127.0.0.1 -p 3000
 
 ### BUILD

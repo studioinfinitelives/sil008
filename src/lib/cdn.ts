@@ -9,8 +9,8 @@
  * replaced in place. New art means a new filename AND a changed constant here;
  * `make deploy-cdn` refuses a changed file under a manifest-listed name.
  *
- * Server-only. Every importer is a server component, so the host is baked into
- * the exported HTML and never reaches the client bundle.
+ * Imported by client components too (via `rulebooks.ts`): keep it free of Node
+ * APIs.
  */
 
 /**
@@ -27,18 +27,13 @@ const CDN_HOST = "https://cdn.infinitelives.io";
  */
 const LOCAL_CDN_PATH = "/_cdn";
 
-/** The `cdn/` listing from `next.config.ts`: empty in every build. */
-const localCdnFiles = new Set(
-  (process.env.LOCAL_CDN_FILES ?? "").split(",").filter(Boolean),
-);
-
 /**
- * In local dev a file present in `cdn/` is served from there, so new art shows
- * before `make deploy-cdn` publishes it for good. Everything else, and every
- * build, uses the CDN host.
+ * `next dev` serves every file from `cdn/`, so new art shows before
+ * `make deploy-cdn` publishes it. `make local` pulls the published files first,
+ * so `cdn/` holds them all. Every build uses the CDN host.
  */
 export function cdnUrl(fileName: string): string {
-  if (localCdnFiles.has(fileName)) {
+  if (process.env.NODE_ENV === "development") {
     return `${LOCAL_CDN_PATH}/${fileName}`;
   }
   return `${CDN_HOST}/${fileName}`;
@@ -48,6 +43,8 @@ export const logoUrl = cdnUrl("site_infinitelives_logo.svg");
 
 /** "Our Creations" cards on the hub. */
 export const cardArt = {
+  /** `../sil011/web/icons/Icon-512.png`, the online game's app icon, at 240px. */
+  teamevlOnline: cdnUrl("site_card_teamevl_online.png"),
   teamevl: cdnUrl("site_card_teamevl.png"),
   habisloth: cdnUrl("site_card_habisloth.png"),
   fantasyapples: cdnUrl("site_card_fantasyapples.png"),

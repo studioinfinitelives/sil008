@@ -13,7 +13,8 @@ import { Button } from "@/components/ui/button";
  * hydration by definition.
  */
 export function ThemeToggle() {
-  const { resolvedTheme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme, forcedTheme } = useTheme();
+  if (forcedTheme) return null;
 
   return (
     <Button
