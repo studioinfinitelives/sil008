@@ -21,7 +21,7 @@ permissions:
 
 jobs:
   checks:
-    runs-on: [self-hosted, home-mac]
+    runs-on: [self-hosted, sil-runner]
     timeout-minutes: 30
     concurrency:
       group: ci-${{ github.repository }}-${{ github.ref }}
@@ -80,7 +80,7 @@ jobs:
   terraform-dev:
     needs: checks
     if: needs.checks.outputs.terraform_dev == 'true'
-    runs-on: [self-hosted, home-mac]
+    runs-on: [self-hosted, sil-runner]
     timeout-minutes: 30
     concurrency:
       group: terraform-${{ github.repository }}-dev
@@ -123,7 +123,7 @@ jobs:
   deploy-dev:
     needs: [checks, terraform-dev]
     if: ${{ !cancelled() && needs.checks.result == 'success' && needs.checks.outputs.deploy_dev == 'true' && needs.terraform-dev.result != 'failure' }}
-    runs-on: [self-hosted, home-mac]
+    runs-on: [self-hosted, sil-runner]
     timeout-minutes: 45
     concurrency:
       group: deploy-${{ github.repository }}-dev

@@ -37,7 +37,7 @@ permissions:
 
 jobs:
   terraform:
-    runs-on: [self-hosted, home-mac]
+    runs-on: [self-hosted, sil-runner]
     timeout-minutes: 45
     concurrency:
       group: terraform-${{ github.repository }}-${{ inputs.env }}

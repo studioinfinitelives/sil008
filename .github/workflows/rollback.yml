@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   rollback:
-    runs-on: [self-hosted, home-mac]
+    runs-on: [self-hosted, sil-runner]
     timeout-minutes: 45
     concurrency:
       group: deploy-${{ github.repository }}-prod
