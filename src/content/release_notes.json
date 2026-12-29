@@ -76,5 +76,23 @@
         }
       ]
     }
+  ],
+  "skipped": [
+    {
+      "version": "0.1.3",
+      "build": 3,
+      "date": "2026-12-29",
+      "commit": "a41ab559b647439f902cefd4491de20d617a1604",
+      "covers": [
+        "Update AGENTS.md",
+        "#1",
+        "#4",
+        "#6",
+        "Switch CI workflows to sil-runner",
+        "pin sil_common v0.1.11",
+        "fix npm audit",
+        "trim CLAUDE.md"
+      ]
+    }
   ]
 }
